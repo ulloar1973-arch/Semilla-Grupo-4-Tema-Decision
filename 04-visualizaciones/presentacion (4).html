@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proyecto Semilla · SINT-756</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#f4f8ff;background:#101b2c;--accent:#83ecdc;--muted:#becce3;--line:#405477;--card:#202f48}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-content:center;padding:12px}
+.deck{width:min(96vw,calc((100svh - 84px)*1.7778),1520px)}
+.stage{width:100%;aspect-ratio:16/9;background:linear-gradient(145deg,#162b48,#101e32);border:1px solid var(--line);border-radius:22px;overflow:hidden;container-type:inline-size}
+[hidden]{display:none!important}.slide{height:100%;padding:5cqw 6cqw;display:flex;flex-direction:column;justify-content:center;gap:1.8cqw;animation:in .26s ease-out}
+@keyframes in{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1,h2,p{margin:0}h1,h2{font-weight:740;letter-spacing:-.045em;line-height:1.05}h1{font-size:6.2cqw;max-width:16ch}h2{font-size:4.85cqw}
+p,label,.cards{font-size:2.1cqw;line-height:1.35}.eyebrow{font-size:1.23cqw;letter-spacing:.11em;color:var(--accent);font-weight:750}.lead{font-size:2.8cqw;max-width:32ch}.muted{color:var(--muted)}.small{font-size:1.45cqw}
+.cards{display:grid;gap:1.4cqw;grid-template-columns:repeat(3,minmax(0,1fr))}.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.6cqw}.card strong{display:block;color:var(--accent);margin-bottom:.5cqw}.card p{font-size:1.85cqw}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+.controls{display:flex;align-items:center;gap:.65rem;margin-top:9px}.controls progress{min-width:35px;flex:1;height:.54rem;accent-color:var(--accent)}#counter{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:#253956;border:1px solid #6981a8;border-radius:8px;padding:.44rem .7rem;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+aside{width:100%;margin-top:10px;padding:.75rem 1rem;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:.95rem;line-height:1.5}
+svg{display:block;width:100%;max-height:24cqw;overflow:visible}svg text{font-family:inherit;fill:#f4f8ff;font-size:21px;font-weight:650;text-anchor:middle}svg .node{fill:#233957;stroke:#587195}svg .end{fill:#16413f;stroke:#83ecdc}svg .arrow{stroke:#83ecdc;stroke-width:3;fill:none}
+.slide:not([hidden]) .arrow{stroke-dasharray:110;animation:trace .55s ease-out both}@keyframes trace{from{stroke-dashoffset:110}to{stroke-dashoffset:0}}
+.slide.case-explained{padding:3cqw 5cqw;gap:1cqw}
+.case-explained h2{font-size:3.65cqw}
+.case-intro,.case-foot{font-size:1.5cqw}
+.case-table{width:100%;border-collapse:collapse;font-size:1.42cqw;line-height:1.25}
+.case-table caption{text-align:left;font-size:1.5cqw;font-weight:750;color:var(--accent);margin-bottom:.32cqw}
+.case-table th,.case-table td{text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);padding:.55cqw .65cqw}
+.case-table thead{background:#233957}
+.case-table tbody th{font-weight:600}
+.case-table td:nth-child(2),.case-table td:nth-child(3){color:var(--muted)}
+.case-table .discussed{color:var(--accent)}
+.case-options td:nth-child(2){color:inherit}
+.case-options .selected{background:#16413f}
+.case-choice{font-size:inherit;padding:.3cqw .55cqw;white-space:nowrap}
+.case-choice[aria-pressed="true"]{border-color:var(--accent)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px) and (orientation:portrait){body{display:block}.deck{width:100%}.stage{aspect-ratio:auto;min-height:63svh}.slide{min-height:63svh;gap:3cqw;padding:7cqw 6cqw}h1{font-size:10cqw}h2{font-size:8cqw}p,label,.cards{font-size:4cqw}.lead{font-size:5cqw}.eyebrow,.small,{font-size:3.4cqw}.card p{font-size:3.8cqw}.cards,.cards.two{grid-template-columns:1fr}.card{padding:2.4cqw}svg{max-height:none}.controls{flex-wrap:wrap}}
+@media(max-width:600px) and (orientation:portrait){
+ .slide.case-explained{padding:5cqw 3cqw;gap:2cqw}
+ .case-explained h2{font-size:6cqw}.case-intro,.case-foot{font-size:3.35cqw}
+ .case-table,.case-table caption{font-size:3cqw}.case-table th,.case-table td{padding:1.2cqw .9cqw}
+ .case-choice{padding:.65cqw .9cqw}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="deck" aria-label="Presentación del Grupo 4">
+<div class="stage">
+<section class="slide" aria-labelledby="s1" data-time="0:00–0:23">
+<p class="eyebrow">Proyecto Semilla · Grupo 4 · SINT-756</p>
+<h1 id="s1">¿Qué riesgo quedó fuera de la decisión?</h1>
+<p class="lead">El comité asesora. La gerencia decide.</p>
+<p class="small muted">Roberto Ulloa · Erica Alvarado · Caso de clase</p>
+<template>Imaginemos que el comité técnico revisa una propuesta y la gerencia cierra la reunión sin objeciones. ¿Hubo acuerdo o faltó discutir un riesgo? Este es el problema que presentamos a la gerencia: cómo recibir los riesgos a tiempo y volver sobre la decisión para aprender.</template>
+</section>
+<section class="slide" hidden aria-labelledby="s2" data-time="0:23–0:55">
+<p class="eyebrow">Contexto de la problemática · Caso sintético</p>
+<h2 id="s2">El comité asesora a quien también le supervisa</h2>
+<div class="cards"><div class="card"><strong>Antes del cierre</strong><p>Una objeción puede quedar sin decir.</p></div><div class="card"><strong>Al decidir</strong><p>La gerencia podría desconocer un riesgo.</p></div><div class="card"><strong>Después</strong><p>El caso describe decisiones sin revisión.</p></div></div>
+<p class="small muted">Ejemplo ficticio: aprobar una herramienta sin discutir su respaldo.</p>
+<template>Quienes integran el comité asesoran a la gerencia y también le reportan. Pensemos en un ejemplo ficticio: aprobar una herramienta para atención. Una persona advierte que el respaldo de los datos no está claro, pero guarda la observación. La gerencia podría decidir sin conocer ese riesgo. Además, en el caso no se revisan los resultados. Falta comprobar por qué alguien se reserva una objeción.</template>
+</section>
+<section class="slide" hidden aria-labelledby="s3" data-time="0:55–1:24">
+<p class="eyebrow">Hipótesis de cambio · H-001</p><h2 id="s3">Cambiar el turno puede abrir la discusión</h2>
+<svg viewBox="0 0 900 150" role="img" aria-label="Del posible silencio, a una ronda previa, a objeciones antes del cierre">
+<defs><marker id="head" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#83ecdc"/></marker></defs>
+<rect class="node" x="5" y="28" width="245" height="94" rx="16"/><text x="128" y="70">Posible silencio<tspan x="128" dy="30">ante la jerarquía</tspan></text>
+<path class="arrow" d="M260 75H318" marker-end="url(#head)"/>
+<rect class="node" x="327" y="28" width="245" height="94" rx="16"/><text x="449" y="70">Ronda antes de<tspan x="449" dy="30">oír a gerencia</tspan></text>
+<path class="arrow" d="M582 75H640" marker-end="url(#head)"/>
+<rect class="end" x="649" y="28" width="245" height="94" rx="16"/><text x="771" y="70">Más objeciones<tspan x="771" dy="30">antes del cierre</tspan></text>
+</svg>
+<p class="small muted">Secuencia propuesta · Efecto pendiente de prueba</p>
+<template>Nuestra hipótesis es que, si la gerencia anuncia su preferencia después de la ronda, más objeciones pertinentes se expresarán antes de decidir. El esquema muestra la secuencia. En el ejemplo, el riesgo sobre el respaldo podría discutirse antes de aprobar la herramienta. La autoridad para decidir sigue siendo de la gerencia.</template>
+</section>
+<section class="slide" hidden aria-labelledby="s4" data-time="1:24–1:51">
+<p class="eyebrow">Propuesta</p>
+<h2 id="s4">Del riesgo anotado a la revisión</h2>
+<div class="cards"><div class="card"><strong>Anotar</strong><p>Guardar el criterio de cada persona.</p></div><div class="card"><strong>Discutir</strong><p>Abrir una ronda antes del cierre.</p></div><div class="card"><strong>Revisar</strong><p>Anotar qué se comprobará y quién lo hará.</p></div></div>
+<p class="small muted">Ejemplo de seguimiento: comprobar si el respaldo se puede restaurar.</p>
+<template>En el ejemplo, primero se anota la duda sobre el respaldo. Luego el comité la discute y la gerencia decide. Si se aprueba la herramienta, la ficha permite acordar un seguimiento concreto: comprobar si el respaldo se puede restaurar y asignar una persona y una fecha.</template>
+</section>
+<section class="slide" hidden aria-labelledby="s5" data-time="1:51–2:22">
+<p class="eyebrow">Primera prueba · E-001</p><h2 id="s5">Comparamos el orden de la palabra</h2>
+<div class="cards two"><div class="card"><strong>A · Gerencia primero</strong><p>Anuncia su preferencia → ronda técnica.</p></div><div class="card"><strong>B · Comité primero</strong><p>Ronda técnica → gerencia anuncia su preferencia.</p></div></div>
+<p class="small muted">En ambos: anotar riesgos antes de oír la preferencia.</p>
+<p class="small muted">Registro: qué se anotó y qué llegó a discutirse.</p>
+<template>En ambos formatos se anotan los riesgos en privado antes de conocer la preferencia de gerencia. Cambiamos cuándo se anuncia esa preferencia. Revisamos cuáles objeciones anotadas se expresan antes del cierre. Así vemos qué riesgos llegan a la conversación. La calidad de decisiones reales requeriría otra evaluación.</template>
+</section>
+<section class="slide case-explained" hidden aria-labelledby="s6" data-time="2:22–3:13">
+<p class="eyebrow">Ejemplo ficticio · Compra de una herramienta de atención</p>
+<h2 id="s6">¿Qué riesgos conoce la gerencia antes de decidir?</h2>
+<p class="case-intro">El comité anota las mismas cuatro objeciones en ambos formatos. En <strong>A</strong>, la gerencia anuncia primero su preferencia. En <strong>B</strong>, el comité discute primero.</p>
+<table class="case-table">
+<caption>Objeciones anotadas y discutidas antes de decidir</caption>
+<thead><tr><th scope="col">Objeción anotada</th><th scope="col">A · Gerencia primero</th><th scope="col">B · Comité primero<br><span id="case-heading">3 de 4 discutidas</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">¿Quién dará soporte?</th><td class="discussed">Se discute</td><td class="discussed" data-objection="1">Se discute</td></tr>
+<tr><th scope="row">¿Cuánto costará el mantenimiento?</th><td class="discussed">Se discute</td><td class="discussed" data-objection="2">Se discute</td></tr>
+<tr><th scope="row">¿Se pueden recuperar los datos del respaldo?</th><td>Queda sin discutir</td><td class="discussed" data-objection="3">Se discute</td></tr>
+<tr><th scope="row">¿Cómo se capacitará al personal?</th><td>Queda sin discutir</td><td data-objection="4">Queda sin discutir</td></tr>
+</tbody>
+</table>
+<table class="case-table case-options">
+<caption>Qué haríamos según el resultado</caption>
+<thead><tr><th scope="col">Si A discute 2 de 4 y B…</th><th scope="col">Decisión y motivo</th></tr></thead>
+<tbody>
+<tr class="selected"><th scope="row"><button class="case-choice" data-discussed="3" type="button" aria-pressed="true">Discute 3 de 4</button></th><td><strong>Seguir probando.</strong> La gerencia también puede valorar el riesgo del respaldo antes de decidir.</td></tr>
+<tr><th scope="row"><button class="case-choice" data-discussed="2" type="button" aria-pressed="false">Discute 2 de 4</button></th><td><strong>No avanzar con este resultado.</strong> Se discute la misma cantidad.</td></tr>
+<tr><th scope="row"><button class="case-choice" data-discussed="1" type="button" aria-pressed="false">Discute 1 de 4</button></th><td><strong>No avanzar con este resultado.</strong> Se discute una objeción menos.</td></tr>
+</tbody>
+</table>
+<p class="case-foot muted">El ejemplo evalúa qué riesgos llegan a discutirse. La compra y la viabilidad operativa requieren otra evaluación.</p>
+<p id="case-announcement" class="sr-only" aria-live="polite"></p>
+<template>Queremos decidir si vale la pena probar que el comité hable primero. Imaginemos la compra de una herramienta de atención. Antes de la reunión, el comité anota cuatro dudas: soporte, costo, respaldo y capacitación. En A, con gerencia primero, solo se discuten soporte y costo. En B, con el comité primero, también se discute si se pueden recuperar los datos. La gerencia conoce un riesgo adicional, así que vale la pena seguir probando el orden. Si B discute dos objeciones, empata. Si discute una, pierde información. En esos ejemplos el resultado no justifica avanzar. Esta prueba evalúa el orden de la discusión.</template>
+</section>
+<section class="slide" hidden aria-labelledby="s7" data-time="3:13–3:36">
+<h2 id="s7">Qué sabemos y qué falta probar</h2>
+<div class="cards"><div class="card"><strong>Disponible</strong><p>Caso sintético y protocolo de prueba.</p></div><div class="card"><strong>Pendiente</strong><p>Mediciones de la simulación.</p></div><div class="card"><strong>Sin demostrar</strong><p>Mejores decisiones en el trabajo real.</p></div></div>
+<p class="small muted">El silencio también puede significar acuerdo.</p>
+<template>Hoy tenemos el caso y el diseño, con resultados aún pendientes. El silencio puede significar acuerdo, falta de información o temor a discrepar. Aunque escuchemos más objeciones en la simulación, hará falta otra evaluación para saber si mejoran las decisiones en situaciones reales.</template>
+</section>
+<section class="slide" hidden aria-labelledby="s8" data-time="3:36–3:57">
+<h2 id="s8">Cada prueba responde una pregunta</h2>
+<div class="cards"><div class="card"><strong>E-001 · Turno</strong><p>¿Se escuchan más objeciones?</p></div><div class="card"><strong>E-002 · Ficha</strong><p>¿Se completa sin ayuda?</p></div><div class="card"><strong>E-003 · Seguimiento</strong><p>¿Puede el equipo revisar el resultado?</p></div></div>
+<template>Primero queremos saber si cambia la participación. Luego, si el equipo puede completar la ficha sin ayuda y si puede revisar el resultado con el tiempo disponible. El paso a un piloto real depende de la evidencia, la autorización y la disponibilidad de datos.</template>
+</section>
+<section class="slide" hidden aria-labelledby="s9" data-time="3:57–4:17">
+<p class="eyebrow">Revisión crítica con IA</p><h2 id="s9">Para entender el efecto, cambiamos una cosa</h2>
+<div class="cards two"><div class="card"><strong>Cambia</strong><p>Momento en que gerencia anuncia su preferencia.</p></div><div class="card"><strong>Se mantiene</strong><p>Guion, facilitación y forma de medir.</p></div></div>
+<template>La revisión con IA detectó que, si probábamos a la vez el turno y la ficha, sería difícil atribuir la diferencia a uno de ellos. Separamos los ensayos. En E-001 cambiamos solo el momento del anuncio, con el mismo guion, facilitación y forma de medir.</template>
+</section>
+<section class="slide" hidden aria-labelledby="s10" data-time="4:17–4:39">
+<p class="eyebrow">Decisión solicitada a gerencia</p><h2 id="s10">Autorizar una simulación</h2>
+<div class="cards"><div class="card"><strong>Preparar</strong><p>Dos casos comparables.</p></div><div class="card"><strong>Asignar</strong><p>Facilitación y revisión.</p></div><div class="card"><strong>Volver con</strong><p>Conteos y una recomendación.</p></div></div>
+<p class="small"><a href="https://github.com/ulloar1973-arch/Semilla-Grupo-4-Tema-Decision">Repositorio del Grupo 4</a></p>
+<template>La decisión que pedimos hoy es autorizar una simulación. El equipo preparará dos casos comparables, asignará quién facilita y quién revisa, y dejará el criterio por escrito. Volveremos a gerencia con los conteos y una recomendación: avanzar, ajustar o repetir la prueba.</template>
+</section>
+</div>
+<nav class="controls" aria-label="Navegación">
+<button id="prev" type="button" aria-label="Anterior">←</button>
+<progress id="progress" aria-label="Progreso de la presentación"></progress>
+<output id="counter" aria-live="polite"></output>
+<button id="next" type="button" aria-label="Siguiente">→</button>
+<button id="notes-toggle" type="button" aria-controls="notes" aria-expanded="false">Notas · N</button>
+</nav>
+<aside id="notes" hidden aria-label="Notas del presentador"><strong id="note-time"></strong> <span id="note-text"></span></aside>
+</main>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const get=id=>document.getElementById(id);
+const prev=get('prev'),next=get('next'),progress=get('progress'),counter=get('counter');
+const notes=get('notes'),notesToggle=get('notes-toggle');
+let current=0;
+function render(index){
+  current=Math.max(0,Math.min(slides.length-1,index));
+  slides.forEach((slide,i)=>{slide.hidden=i!==current;});
+  const slide=slides[current];
+  prev.disabled=current===0;
+  next.disabled=current===slides.length-1;
+  progress.max=slides.length;
+  progress.value=current+1;
+  counter.textContent=(current+1)+' / '+slides.length;
+  get('note-time').textContent=slide.dataset.time+' ·';
+  get('note-text').textContent=slide.querySelector('template').content.textContent.trim();
+}
+function toggleNotes(){
+  notes.hidden=!notes.hidden;
+  notesToggle.setAttribute('aria-expanded',String(!notes.hidden));
+}
+prev.addEventListener('click',()=>render(current-1));
+next.addEventListener('click',()=>render(current+1));
+notesToggle.addEventListener('click',toggleNotes);
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.target.matches('input,textarea,select,[contenteditable]')) return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    render(current+(event.key==='ArrowRight'?1:-1));
+  }
+  if(event.key.toLowerCase()==='n'&&!event.repeat) toggleNotes();
+});
+const objectionCells=[...document.querySelectorAll('[data-objection]')];
+const caseButtons=[...document.querySelectorAll('.case-choice')];
+caseButtons.forEach(button=>{
+  button.addEventListener('click',()=>{
+    const count=Number(button.dataset.discussed);
+    get('case-heading').textContent=count+' de 4 discutidas';
+    objectionCells.forEach(cell=>{
+      const discussed=Number(cell.dataset.objection)<=count;
+      cell.textContent=discussed?'Se discute':'Queda sin discutir';
+      cell.classList.toggle('discussed',discussed);
+    });
+    caseButtons.forEach(option=>{
+      const selected=option===button;
+      option.setAttribute('aria-pressed',String(selected));
+      option.closest('tr').classList.toggle('selected',selected);
+    });
+    get('case-announcement').textContent='Comité primero: '+count+' de 4 discutidas. '+button.closest('tr').lastElementChild.textContent.trim();
+  });
+});
+render(0);
+</script>
+</body>
+</html>
