@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto Semilla · Grupo 4</title>
+<style>
+:root{color-scheme:dark;--bg:#102541;--ink:#f5f9ff;--muted:#becde0;--accent:#b6e4e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.5 system-ui,sans-serif}
+main,header,footer{max-width:1100px;margin:auto;padding:1.2rem clamp(1rem,4vw,3rem)}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid #627188;color:var(--muted);font-size:.95rem}
+main{padding-block:clamp(1rem,5vw,3rem)}
+.slide{margin:0 0 2rem;min-height:min(57vh,560px)}
+.slide[hidden]{display:none}
+h1,h2{max-width:21ch;font-size:clamp(2rem,5.25vw,4.5rem);line-height:1.04;letter-spacing:-.035em;margin:.4em 0}
+p,ul{max-width:64ch}
+.eyebrow{color:var(--accent);font-size:.95rem;font-weight:700}
+.note{margin-top:1.7rem;color:var(--muted)}
+a{color:var(--accent)}
+nav{display:flex;gap:.65rem;align-items:center;border-top:1px solid #627188;padding-top:1rem}
+nav[hidden]{display:none}
+button{background:#224973;color:var(--ink);border:1px solid #97adca;border-radius:.4rem;padding:.65rem .95rem;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media print{body{background:white;color:#102541}header,footer,nav{display:none!important}.slide,.slide[hidden]{display:block!important;min-height:auto;break-after:page}.slide:last-child{break-after:auto}.eyebrow,.note,a{color:#224973}}
+</style>
+</head>
+<body>
+<header><span>Universidad CENFOTEC · SINT-756</span><span>Grupo 4</span></header>
+<main>
+<section class="slide" aria-labelledby="s1">
+<p class="eyebrow">Intención de transformación</p>
+<h1 id="s1">Deliberación y seguimiento en el comité técnico</h1>
+<p>Que las objeciones fundamentadas lleguen antes del cierre y que el comité vuelva sobre los resultados para aprender de ellos.</p>
+<p class="note">Roberto Ulloa y Erica Alvarado · Escenario sintético</p>
+</section>
+<section class="slide" aria-labelledby="s2">
+<p class="eyebrow">Funcionamiento actual</p>
+<h2 id="s2">¿Qué puede quedar fuera de la decisión?</h2>
+<ul><li>En el caso, quienes asesoran a la gerencia también le reportan.</li><li>El relato describe decisiones sin revisión posterior.</li><li>El silencio puede reflejar acuerdo, insumos insuficientes o reserva de objeciones.</li></ul>
+<p class="note"><a href="../07-visualizaciones/flujo-actual.md">Flujo actual y relaciones por comprobar</a></p>
+</section>
+<section class="slide" aria-labelledby="s3">
+<p class="eyebrow">Funcionamiento propuesto</p>
+<h2 id="s3">Un momento para objetar y otro para revisar</h2>
+<ul><li>Registrar el criterio individual antes de conocer la preferencia de la gerencia.</li><li>Discutir objeciones y cerrar con razón, indicador, fecha y responsable.</li><li>Comparar el resultado con la meta y acordar qué mantener o ajustar.</li></ul>
+<p class="note"><a href="../07-visualizaciones/flujo-propuesto.md">Flujo propuesto</a> · <a href="../templates/ficha-decision.md">Ficha de decisión</a></p>
+</section>
+<section class="slide" aria-labelledby="s4">
+<p class="eyebrow">Hipótesis y experimentación</p>
+<h2 id="s4">Tres preguntas para decidir</h2>
+<ul><li><strong>Valor deliberativo:</strong> ¿hablar al final permite expresar más objeciones pertinentes?</li><li><strong>Adopción:</strong> ¿distintos facilitadores completan la ficha sin ayuda?</li><li><strong>Viabilidad:</strong> ¿la revisión puede cerrarse en 15 minutos con una acción y un responsable?</li></ul>
+<p class="note"><a href="../03-experimentos/README.md">Protocolos y secuencia</a></p>
+</section>
+<section class="slide" aria-labelledby="s5">
+<p class="eyebrow">Reglas de decisión propuestas</p>
+<h2 id="s5">Qué resultado justificaría avanzar</h2>
+<ul><li><strong>E-001:</strong> B supera a A por al menos 25 puntos porcentuales, con protocolo válido y mínimos satisfechos.</li><li><strong>E-002:</strong> al menos 3 de 4 fichas completas sin ayuda, con al menos una por facilitador.</li><li><strong>E-003:</strong> al menos 3 de 4 revisiones completas dentro de 15 minutos.</li></ul>
+<p class="note">La prueba real también exige autorización, responsable y acceso al dato. <a href="../05-seguimiento/indicadores.md">Ver indicadores</a></p>
+</section>
+<section class="slide" aria-labelledby="s6">
+<p class="eyebrow">Estado y próximo paso</p>
+<h2 id="s6">Preparar E-001 y registrar los primeros datos</h2>
+<p>La literatura respalda explorar la seguridad psicológica, la información que queda fuera y la revisión de resultados. Las mediciones del proyecto siguen pendientes.</p>
+<p>Primero, el grupo ratifica el protocolo, asigna responsables y prepara dos casos sintéticos comparables.</p>
+<p class="note"><a href="../04-evidencias/investigacion.md">Fuentes</a> · <a href="../06-decisiones/registro-decisiones.md">Decisiones</a> · <a href="../05-seguimiento/uso-de-ia.md">Uso de IA</a></p>
+</section>
+<nav hidden aria-label="Controles de presentación">
+<button id="prev" type="button">Anterior</button>
+<output id="count" aria-live="polite"></output>
+<button id="next" type="button">Siguiente</button>
+</nav>
+</main>
+<footer><a href="presentacion.md">Versión para leer en GitHub</a></footer>
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const count = document.querySelector('#count');
+let current = 0;
+function show(index) {
+  current = Math.min(Math.max(index, 0), slides.length - 1);
+  slides.forEach((slide, number) => { slide.hidden = number !== current; });
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  count.value = (current + 1) + ' de ' + slides.length;
+}
+prev.addEventListener('click', () => show(current - 1));
+next.addEventListener('click', () => show(current + 1));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') show(current - 1);
+  if (event.key === 'ArrowRight') show(current + 1);
+});
+document.querySelector('nav').hidden = false;
+show(0);
+</script>
+</body>
+</html>
